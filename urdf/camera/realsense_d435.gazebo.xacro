@@ -24,8 +24,10 @@
     <gazebo reference="${name}_link">
       <sensor name="${name}" type="depth">
         <camera name="${name}">
-          <horizontal_fov>${85.2*deg_to_rad}</horizontal_fov>
-          <vertical_fov>${58.0*deg_to_rad}</vertical_fov>
+          <!-- <horizontal_fov>${85.2*deg_to_rad}</horizontal_fov> -->
+          <horizontal_fov>${130*deg_to_rad}</horizontal_fov>
+          <!-- <vertical_fov>${58.0*deg_to_rad}</vertical_fov> -->
+          <vertical_fov>${90*deg_to_rad}</vertical_fov>
           <always_on>true</always_on>
           <update_rate>30</update_rate>
           <visualize>true</visualize>

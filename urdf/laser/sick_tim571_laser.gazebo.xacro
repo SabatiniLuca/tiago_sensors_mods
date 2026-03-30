@@ -19,7 +19,7 @@
   <xacro:macro name="sick_tim571_laser_gazebo" params="name ros_topic update_rate min_angle max_angle">
 
     <gazebo reference="${name}_link">
-      <sensor name="${name}" type="gpu_lidar">
+      <sensor name="${name}" type="lidar">
         <update_rate>${update_rate}</update_rate>
         <topic>${ros_topic}</topic>
         <gz_frame_id>${name}_link</gz_frame_id>
@@ -43,7 +43,8 @@
           <noise>
             <type>gaussian</type>
             <mean>0.0</mean>
-            <stddev>0.01</stddev>
+            <!-- modified standard dev for suppressing noise -->
+            <stddev>0.0</stddev>
           </noise>
         </ray>
         <xacro:if value="${gazebo_version == 'classic'}">
